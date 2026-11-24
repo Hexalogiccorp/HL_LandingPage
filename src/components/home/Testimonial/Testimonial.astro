@@ -1,36 +1,72 @@
 ---
 import "./testimonial.css";
+import { getLang } from "../../../i18n/routes";
 
-// TODO: reemplazar por los testimonios reales y sus fotos
-const testimonials = [
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    title: "Testimonios",
+    subtitle: "Empresas que ya dieron el paso cuentan su experiencia en sus propias palabras",
+    tabsLabel: "Testimonios",
+    tabLabel: "Testimonio de",
+    allianceLabel: "alianza estratégica",
+    badge: "Aliado estratégico",
+    project: "Proyecto",
+    of: "de",
+    entries: [
+      {
+        role: "Propietaria",
+        quote:
+          "Quiero recomendar ampliamente sus servicios. Desde el inicio fueron muy profesionales, atentos y comprometidos con cada detalle. Desarrollaron mi página web tal como la solicité y estoy muy satisfecha con el resultado.",
+      },
+      {
+        role: "Encargado de Administración y Operaciones",
+        quote:
+          "Hexalogic no vino solo a hacer una página bonita. Nos dio calidad, mejoró nuestra imagen en línea y, sobre todo, trabajó en conjunto con nosotros. Se tomaron el tiempo de entender nuestro trabajo y a nuestros clientes.",
+      },
+    ],
+  },
+  en: {
+    title: "Testimonials",
+    subtitle: "Businesses that already took the step share their experience in their own words",
+    tabsLabel: "Testimonials",
+    tabLabel: "Testimonial from",
+    allianceLabel: "strategic alliance",
+    badge: "Strategic partner",
+    project: "Project",
+    of: "at",
+    entries: [
+      {
+        role: "Owner",
+        quote:
+          "I highly recommend their services. From the start they were very professional, attentive and committed to every detail. They built my website exactly as I asked, and I am very satisfied with the result.",
+      },
+      {
+        role: "Administration and Operations Manager",
+        quote:
+          "Hexalogic didn’t just come to build a pretty website. They gave us quality, improved our online image and, above all, worked hand in hand with us. They took the time to understand our work and our clients.",
+      },
+    ],
+  },
+}[lang];
+
+const people = [
   {
-    name: "Lorem Ipsum",
-    role: "Lorem ipsum dolor",
+    name: "Diana Mendoza",
     project: { name: "Vacaciones Tortuguero", url: "https://www.vacacionestortuguero.com" },
     alliance: false,
-    quote:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
-    image: "/testimonial%20person.png",
-  },
-  {
-    name: "Dolor Sit",
-    role: "Lorem ipsum dolor",
-    project: { name: "Astrum Tech", url: "https://astrumtech.gt/" },
-    alliance: true,
-    quote:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    image: "/testimonial%20person.png",
+    image: "/home/testimonials/diana-mendoza.webp",
   },
   {
     name: "Joshua Aguirre",
-    role: "Encargado de Administración y Operaciones",
     project: { name: "Nissitec", url: "https://nissitec.net/" },
     alliance: false,
-    quote:
-      "Hexalogic no vino solo a hacer una página bonita. Nos dio calidad, mejoró nuestra imagen en línea y, sobre todo, trabajó en conjunto con nosotros. Se tomaron el tiempo de entender nuestro trabajo y a nuestros clientes.",
-    image: "/Nissitec-client.webp",
+    image: "/home/testimonials/joshua-aguirre-nissitec.webp",
   },
 ];
+
+const testimonials = people.map((person, i) => ({ ...person, ...t.entries[i] }));
 ---
 
 <section
@@ -38,26 +74,23 @@ const testimonials = [
   class:list={["tst", { "tst--alliance": testimonials[0].alliance }]}
 >
   <div class="tst-container">
-    <h2 class="tst-title">Testimonios</h2>
-    <p class="tst-subtitle">
-      Empresas que ya dieron el paso cuentan su experiencia en sus propias palabras
-    </p>
+    <h2 class="tst-title">{t.title}</h2>
+    <p class="tst-subtitle">{t.subtitle}</p>
 
     <div class="tst-body">
       <div class="tst-photo">
         {
-          testimonials.map((t, i) => t.image && (
+          testimonials.map((item, i) => item.image && (
             <img
               class:list={["tst-photo-image", { "tst-active": i === 0 }]}
-              src={t.image}
-              alt={`Foto de ${t.name}`}
+              src={item.image}
+              alt={`${item.name}, ${item.role} ${t.of} ${item.project.name}`}
               loading="lazy"
             />
           ))
         }
       </div>
 
-      {/* Forma de comilla que recorta la foto */}
       <svg class="tst-clip-defs" aria-hidden="true" focusable="false">
         <clipPath id="tst-photo-clip" clipPathUnits="objectBoundingBox">
           <path
@@ -67,16 +100,16 @@ const testimonials = [
       </svg>
 
       <div class="tst-content">
-        <div class="tst-tabs" role="tablist" aria-label="Testimonios">
+        <div class="tst-tabs" role="tablist" aria-label={t.tabsLabel}>
           {
-            testimonials.map((t, i) => (
+            testimonials.map((item, i) => (
               <button
                 type="button"
-                class:list={["tst-tab", { "tst-active": i === 0, "tst-tab--alliance": t.alliance }]}
+                class:list={["tst-tab", { "tst-active": i === 0, "tst-tab--alliance": item.alliance }]}
                 role="tab"
                 aria-selected={i === 0 ? "true" : "false"}
-                aria-label={`Testimonio de ${t.name}${t.alliance ? " (alianza estratégica)" : ""}`}
-                data-alliance={String(t.alliance)}
+                aria-label={`${t.tabLabel} ${item.name}${item.alliance ? ` (${t.allianceLabel})` : ""}`}
+                data-alliance={String(item.alliance)}
               >
                 {i + 1}
               </button>
@@ -94,17 +127,17 @@ const testimonials = [
             <svg class="tst-badge-icon" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"></path>
             </svg>
-            Aliado estratégico
+            {t.badge}
           </span>
 
           <div class="tst-stack">
             {
-              testimonials.map((t, i) => (
+              testimonials.map((item, i) => (
                 <blockquote
                   class:list={["tst-quote", { "tst-active": i === 0 }]}
                   aria-hidden={i === 0 ? "false" : "true"}
                 >
-                  <p>{t.quote}</p>
+                  <p>{item.quote}</p>
                 </blockquote>
               ))
             }
@@ -114,23 +147,23 @@ const testimonials = [
         <div class="tst-footer">
           <div class="tst-stack tst-author">
             {
-              testimonials.map((t, i) => (
+              testimonials.map((item, i) => (
                 <div
                   class:list={["tst-author-item", { "tst-active": i === 0 }]}
                   aria-hidden={i === 0 ? "false" : "true"}
                 >
-                  <p class="tst-name">{t.name}</p>
-                  <p class="tst-role">{t.role}</p>
+                  <p class="tst-name">{item.name}</p>
+                  <p class="tst-role">{item.role}</p>
                   <p class="tst-project">
-                    Proyecto:{" "}
+                    {t.project}:{" "}
                     <a
-                      href={t.project.url}
+                      href={item.project.url}
                       class="tst-project-link"
                       target="_blank"
                       rel="noopener"
                       tabindex={i === 0 ? undefined : "-1"}
                     >
-                      {t.project.name}
+                      {item.project.name}
                       <svg
                         class="tst-project-icon"
                         viewBox="0 0 24 24"

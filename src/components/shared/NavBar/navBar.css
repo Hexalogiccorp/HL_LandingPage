@@ -109,7 +109,6 @@
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Ancho fijo para que ES/EN no muevan los enlaces */
 .navbar-lang-current {
   display: inline-block;
   width: 1.6em;
@@ -124,7 +123,6 @@
 
 .navbar-lang-dropdown {
   position: absolute;
-  /* Lo baja hasta debajo del borde del navbar */
   top: calc(100% + 1.75rem);
   right: 0;
   min-width: 170px;
@@ -174,6 +172,7 @@
   font-size: 0.95rem;
   font-weight: 300;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -243,7 +242,6 @@
   top: 100%;
   left: 0;
   width: 100%;
-  /* 100% = alto del navbar */
   height: calc(100vh - 100%);
   height: calc(100dvh - 100%);
   overflow-y: auto;
@@ -344,7 +342,6 @@
   border-radius: 999px;
 }
 
-/* Píldora que se desliza bajo la opción activa */
 .navbar-mobile-lang-switch::before {
   content: "";
   position: absolute;
@@ -378,6 +375,7 @@
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   transition: color 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }

@@ -1,47 +1,86 @@
 ---
 import "./footer.css";
+import { getLang, getRoute, sectionHref } from "../../../i18n/routes";
 
+const lang = getLang(Astro.url);
 const year = new Date().getFullYear();
 
-const WHATSAPP_MESSAGE = encodeURIComponent("Hola, me gustaría información sobre sus servicios");
+const t = {
+  es: {
+    whatsappMessage: "Hola, me gustaría información sobre sus servicios",
+    description: "Desarrollamos páginas web y software a la medida para empresas en Costa Rica y Latinoamérica",
+    contact: "Contacto",
+    location: "Costa Rica y Latinoamérica",
+    rights: "Todos los derechos reservados.",
+    columns: [
+      {
+        title: "Empresa",
+        links: [
+          { label: "Sobre nosotros", href: getRoute("about", "es") },
+          { label: "Nuestro proceso", href: getRoute("process", "es") },
+          { label: "Proyectos", href: sectionHref("es", "proyectos") },
+          { label: "Testimonios", href: sectionHref("es", "testimonios") },
+          { label: "Precios", href: sectionHref("es", "precios") },
+        ],
+      },
+      {
+        title: "Recursos",
+        links: [
+          { label: "Preguntas frecuentes", href: sectionHref("es", "faq") },
+          { label: "Política de privacidad", href: getRoute("privacy", "es") },
+          { label: "Términos y condiciones", href: getRoute("terms", "es") },
+        ],
+      },
+    ],
+  },
+  en: {
+    whatsappMessage: "Hi, I would like information about your services",
+    description: "We build websites and custom software for businesses in Costa Rica and Latin America",
+    contact: "Contact",
+    location: "Costa Rica and Latin America",
+    rights: "All rights reserved.",
+    columns: [
+      {
+        title: "Company",
+        links: [
+          { label: "About us", href: getRoute("about", "en") },
+          { label: "Our process", href: getRoute("process", "en") },
+          { label: "Projects", href: sectionHref("en", "proyectos") },
+          { label: "Testimonials", href: sectionHref("en", "testimonios") },
+          { label: "Pricing", href: sectionHref("en", "precios") },
+        ],
+      },
+      {
+        title: "Resources",
+        links: [
+          { label: "FAQ", href: sectionHref("en", "faq") },
+          { label: "Privacy policy", href: getRoute("privacy", "en") },
+          { label: "Terms and conditions", href: getRoute("terms", "en") },
+        ],
+      },
+    ],
+  },
+}[lang];
+
+const WHATSAPP_MESSAGE = encodeURIComponent(t.whatsappMessage);
 
 const phones = [
   { label: "+(506) 8552-1881", href: `https://wa.me/50685521881?text=${WHATSAPP_MESSAGE}` },
   { label: "+(506) 6483-2448", href: `https://wa.me/50664832448?text=${WHATSAPP_MESSAGE}` },
 ];
 
-const columns = [
-  {
-    title: "Empresa",
-    links: [
-      { label: "Sobre nosotros", href: "/sobre-nosotros" },
-      { label: "Proyectos", href: "/#proyectos" },
-      { label: "Testimonios", href: "/#testimonios" },
-      { label: "Precios", href: "/#precios" },
-    ],
-  },
-  {
-    title: "Recursos",
-    links: [
-      { label: "Preguntas frecuentes", href: "/#faq" },
-      { label: "Política de privacidad", href: "/privacidad" },
-      { label: "Términos y condiciones", href: "/terminos" },
-    ],
-  },
-];
+const columns = t.columns;
 ---
 
 <footer class="footer">
   <div class="footer-glass">
     <div class="footer-container">
       <div class="footer-brand">
-        <a href="/#inicio" class="footer-logo">
-          <img class="footer-logo-icon" src="/greenLogo.webp" alt="" />
+        <a href={sectionHref(lang, "inicio")} class="footer-logo">
+          <img class="footer-logo-icon" src="/shared/brand/hexalogic-isotipo-verde.webp" alt="" />
           <span class="footer-logo-text">HEXALOGIC</span>
         </a>
-        <p class="footer-description">
-          Desarrollamos páginas web y software a la medida para empresas en Costa Rica y Latinoamérica
-        </p>
+        <p class="footer-description">{t.description}</p>
       </div>
 
       {
@@ -60,7 +99,7 @@ const columns = [
       }
 
       <div class="footer-column">
-        <h3 class="footer-heading">Contacto</h3>
+        <h3 class="footer-heading">{t.contact}</h3>
         <ul class="footer-list">
           <li class="footer-contact-item">
             <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -85,7 +124,7 @@ const columns = [
               <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
               <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>
-            <span class="footer-text">Costa Rica y Latinoamérica</span>
+            <span class="footer-text">{t.location}</span>
           </li>
         </ul>
 
@@ -113,7 +152,8 @@ const columns = [
   </div>
 
   <div class="footer-bottom">
-    <p>&copy; {year} HEXALOGIC. Todos los derechos reservados.</p>  </div>
+    <p>&copy; {year} HEXALOGIC. {t.rights}</p>
+  </div>
 </footer>
 
 <script>

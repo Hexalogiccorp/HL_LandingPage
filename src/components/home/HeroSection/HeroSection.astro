@@ -1,5 +1,27 @@
 ---
 import "./heroSection.css";
+import { getLang } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    title: "Páginas web y sistemas a la medida para tu empresa",
+    descriptionStart: "Ayudamos a tu empresa a verse y funcionar a la",
+    highlight: "altura",
+    descriptionEnd: "de lo que has construido",
+    cta: "Empieza tu proyecto",
+    features: ["Hecho para tu empresa, no para todas", "Después de la entrega, seguimos contigo"],
+  },
+  en: {
+    title: "Custom websites and software for your business",
+    descriptionStart: "We help your business look and perform at the",
+    highlight: "level",
+    descriptionEnd: "of everything you have built",
+    cta: "Start your project",
+    features: ["Built for your business, not for everyone", "After launch, we stay by your side"],
+  },
+}[lang];
 ---
 
 <section id="inicio" class="hero">
@@ -14,9 +36,9 @@ import "./heroSection.css";
 
   <div class="hero-container">
     <div class="hero-content">
-      <h1 class="hero-title">Páginas web y sistemas a la medida para tu empresa</h1>
+      <h1 class="hero-title">{t.title}</h1>
       <p class="hero-description">
-Ayudamos a tu empresa a verse y funcionar a la <strong class="hero-highlight">altura</strong> de lo que has construido
+        {t.descriptionStart} <strong class="hero-highlight">{t.highlight}</strong> {t.descriptionEnd}
       </p>
     </div>
   </div>
@@ -24,7 +46,7 @@ Ayudamos a tu empresa a verse y funcionar a la <strong class="hero-highlight">al
   <div class="hero-infobar">
     <div class="hero-container hero-infobar-inner">
       <a href="#contactanos" class="hero-infobar-contact">
-        Empieza tu proyecto
+        {t.cta}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 4h6v6"></path>
           <path d="M20 4l-9 9"></path>
@@ -42,7 +64,7 @@ Ayudamos a tu empresa a verse y funcionar a la <strong class="hero-highlight">al
               <path d="M7.5 9.5l2.5 2.5-2.5 2.5M12 15h4.5" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </span>
-          <p class="hero-infobar-text">Hecho para tu empresa, no para todas</p>
+          <p class="hero-infobar-text">{t.features[0]}</p>
         </div>
 
         <div class="hero-infobar-feature">
@@ -52,7 +74,7 @@ Ayudamos a tu empresa a verse y funcionar a la <strong class="hero-highlight">al
               <path d="M8 10a5.5 5.5 0 1 1-2.6 10.3L2.5 21l.7-2.8A5.5 5.5 0 0 1 8 10z"></path>
             </svg>
           </span>
-          <p class="hero-infobar-text">Después de la entrega, seguimos contigo</p>
+          <p class="hero-infobar-text">{t.features[1]}</p>
         </div>
       </div>
 

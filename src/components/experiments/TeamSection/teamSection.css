@@ -7,7 +7,6 @@
   --team-gap: clamp(1rem, 2.5vw, 3rem);
 }
 
-/* Mismo margen lateral que .exp-hero: alineado con el texto del hero */
 .team-container {
   padding: 0 clamp(1rem, 5vw, 5rem);
 }
@@ -44,7 +43,6 @@
   flex-direction: column;
 }
 
-/* margin en vez de gap: así la lista duplicada mide exactamente el doble y el -50% cierra el ciclo */
 .team-item {
   position: relative;
   flex-shrink: 0;
@@ -90,7 +88,6 @@
   transform: scale(1.05);
 }
 
-/* Ícono decorativo: indica que el elemento se puede abrir */
 .team-icon {
   position: absolute;
   top: 50%;
@@ -137,7 +134,6 @@ html:has(.team-modal[open]) {
   overflow: hidden;
 }
 
-/* Centrado con flex a pantalla completa: el margin automático del dialog se alteraba con el reset global */
 .team-modal {
   position: fixed;
   inset: 0;
@@ -348,7 +344,6 @@ html:has(.team-modal[open]) {
   font-variant-numeric: tabular-nums;
 }
 
-/* Táctil: se navega deslizando y las flechas tapaban el contenido */
 @media (hover: none) {
   .team-modal-nav {
     display: none;
@@ -380,7 +375,6 @@ html:has(.team-modal[open]) {
   to { opacity: 1; }
 }
 
-/* Se anima la columna, no las imágenes: dentro del carrusel entran y salen todo el tiempo */
 .team--reveal .team-column--up:not(.team-visible) {
   opacity: 0;
   transform: translate3d(0, 60px, 0);
@@ -402,7 +396,6 @@ html:has(.team-modal[open]) {
     transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Retrasos cortos: si aparecen a la vez entran en cascada */
 .team--reveal .team-subtitle.team-visible { transition-delay: 0.15s; }
 .team--reveal .team-column:nth-child(2).team-visible { transition-delay: 0.15s; }
 .team--reveal .team-column:nth-child(3).team-visible { transition-delay: 0.3s; }

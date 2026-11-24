@@ -1,7 +1,82 @@
 ---
 import "./faq.css";
+import { getLang } from "../../../i18n/routes";
 
-const categories = [
+type Question = { question: string; answer: string; list?: string[]; closing?: string };
+type Category = { label: string; questions: Question[] };
+
+const lang = getLang(Astro.url);
+
+const categoriesEn: Category[] = [
+  {
+    label: "Pricing",
+    questions: [
+      {
+        question: "Why do you cost more than a freelancer or a template?",
+        answer:
+          "We are not the cheapest option, and that is on purpose. We design and build every project from scratch for your business; for websites, for example, we don’t use templates, so your site won’t look like so many others. You pay for a unique product tailored to your business, constant communication and support after launch. If you are looking for the lowest price, we are probably not the right fit.",
+      },
+      {
+        question: "What does the price include and what is charged separately?",
+        answer:
+          "The price in the proposal is the final price, with every cost itemized so you know exactly what you are paying for. If during development you want to add something that wasn’t defined at the start, we send you a separate proposal for that feature before building it.",
+      },
+      {
+        question: "How do payments work?",
+        answer:
+          "We usually work with 50% upfront and 50% when the project is finished. If your business prefers, we can also agree on payments by stage based on the project’s progress.",
+      },
+    ],
+  },
+  {
+    label: "Timelines",
+    questions: [
+      {
+        question: "How long does it take to receive the proposal?",
+        answer:
+          "In the initial meeting we give you an approximate price range. If it works for you, you receive the complete, itemized proposal within 2 business days. Every proposal is a custom analysis of your project, and we prepare it once the range makes sense for both of us.",
+      },
+      {
+        question: "How long does a project usually take?",
+        answer: "It depends on the scope, but as a reference:",
+        list: [
+          "Single-page website: about 3 weeks.",
+          "Corporate website with several sections: about a month and a half.",
+          "E-commerce: about 2 months.",
+          "Systems: depending on the project’s scope.",
+        ],
+        closing: "The exact delivery date for your project is set in the proposal.",
+      },
+      {
+        question: "I need it urgently, can you do it faster?",
+        answer:
+          "Sometimes, depending on the urgency. An urgent project has an additional cost and we review it carefully, because we care about the quality your business will present. If we see that we can’t deliver it at the level your business deserves, we will tell you clearly.",
+      },
+    ],
+  },
+  {
+    label: "Support",
+    questions: [
+      {
+        question: "Do I own the code and the project?",
+        answer:
+          "Yes. When we finish, we hand over the entire project: the code and all accesses are registered in your business’s name. You have full control of your product, without depending on us.",
+      },
+      {
+        question: "Can I contact you if I need help after launch?",
+        answer:
+          "Of course. You get free support during the first month after launch, and we remain available after that. If your business needs ongoing support, we can take care of your project for an agreed fee based on what you need.",
+      },
+      {
+        question: "Can the project grow along with my business?",
+        answer:
+          "Yes. From the start we talk with you about your vision for the business and build the solution with that vision in mind. That way, when it’s time to add new features, your project is already prepared for them.",
+      },
+    ],
+  },
+];
+
+const categoriesEs: Category[] = [
   {
     label: "Precios",
     questions: [
@@ -69,16 +144,33 @@ const categories = [
     ],
   },
 ];
+
+const t = {
+  es: {
+    title: "Preguntas frecuentes",
+    subtitle:
+      "Respuestas claras sobre precios, tiempos y respaldo, para que tu empresa decida con toda la información",
+    tabsLabel: "Categorías de preguntas",
+    categories: categoriesEs,
+  },
+  en: {
+    title: "Frequently asked questions",
+    subtitle:
+      "Clear answers about pricing, timelines and support, so your business can decide with all the information",
+    tabsLabel: "Question categories",
+    categories: categoriesEn,
+  },
+}[lang];
+
+const categories = t.categories;
 ---
 
 <section id="faq" class="faq">
   <div class="faq-container">
-    <h2 class="faq-title">Preguntas frecuentes</h2>
-    <p class="faq-subtitle">
-      Respuestas claras sobre precios, tiempos y respaldo, para que tu empresa decida con toda la información
-    </p>
+    <h2 class="faq-title">{t.title}</h2>
+    <p class="faq-subtitle">{t.subtitle}</p>
 
-    <div class="faq-tabs" role="tablist" aria-label="Categorías de preguntas">
+    <div class="faq-tabs" role="tablist" aria-label={t.tabsLabel}>
       {
         categories.map((category, i) => (
           <button

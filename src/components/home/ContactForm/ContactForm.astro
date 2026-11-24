@@ -1,15 +1,55 @@
 ---
 import "./contactForm.css";
 import PixelGrid from "../../shared/PixelGrid/PixelGrid.astro";
+import { getLang, getRoute } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    title: "Contáctanos",
+    subtitle: "Cuéntanos qué necesita tu empresa y coordinamos la reunión inicial para conocer tu proyecto",
+    address: "Dirección",
+    location: "Costa Rica y Latinoamérica",
+    email: "Correo",
+    openChat: "Abrir chat",
+    whatsappMessage: "Hola, me gustaría información sobre sus servicios",
+    name: "Nombre",
+    emailField: "Correo electrónico",
+    company: "Nombre de la empresa",
+    service: "Me gustaría información sobre...",
+    services: { website: "Páginas web", ecommerce: "E-commerce", system: "Sistemas", other: "Otro" },
+    message: "Mensaje",
+    consent: "Al enviar este formulario aceptas nuestra",
+    privacy: "Política de privacidad",
+    submit: "Enviar mensaje",
+  },
+  en: {
+    title: "Contact us",
+    subtitle: "Tell us what your business needs and we will schedule the initial meeting to learn about your project",
+    address: "Location",
+    location: "Costa Rica and Latin America",
+    email: "Email",
+    openChat: "Open chat",
+    whatsappMessage: "Hi, I would like information about your services",
+    name: "Name",
+    emailField: "Email address",
+    company: "Company name",
+    service: "I would like information about...",
+    services: { website: "Websites", ecommerce: "E-commerce", system: "Systems", other: "Other" },
+    message: "Message",
+    consent: "By submitting this form you accept our",
+    privacy: "Privacy policy",
+    submit: "Send message",
+  },
+}[lang];
 ---
 
 <section id="contactanos" class="contact">
   <div class="contact-container">
     <div class="contact-info">
-      <h2 class="contact-title">Contáctanos</h2>
-      <p class="contact-subtitle">
-        Cuéntanos qué necesita tu empresa y coordinamos la reunión inicial para conocer tu proyecto
-      </p>
+      <h2 class="contact-title">{t.title}</h2>
+      <p class="contact-subtitle">{t.subtitle}</p>
 
       <div class="contact-body">
         <ul class="contact-details">
@@ -20,8 +60,8 @@ import PixelGrid from "../../shared/PixelGrid/PixelGrid.astro";
               </svg>
             </span>
             <div>
-              <p class="contact-detail-label">Dirección</p>
-              <p class="contact-detail-value">Costa Rica y Latinoamérica</p>
+              <p class="contact-detail-label">{t.address}</p>
+              <p class="contact-detail-value">{t.location}</p>
             </div>
           </li>
 
@@ -32,7 +72,7 @@ import PixelGrid from "../../shared/PixelGrid/PixelGrid.astro";
               </svg>
             </span>
             <div>
-              <p class="contact-detail-label">Correo</p>
+              <p class="contact-detail-label">{t.email}</p>
               <a href="mailto:hexalogiccorp@gmail.com" class="contact-detail-value">hexalogiccorp@gmail.com</a>
             </div>
           </li>
@@ -46,12 +86,12 @@ import PixelGrid from "../../shared/PixelGrid/PixelGrid.astro";
             <div>
               <p class="contact-detail-label">WhatsApp</p>
               <a
-                href={`https://wa.me/50685521881?text=${encodeURIComponent("Hola, me gustaría información sobre sus servicios")}`}
+                href={`https://wa.me/50685521881?text=${encodeURIComponent(t.whatsappMessage)}`}
                 class="contact-detail-value contact-detail-link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Abrir chat
+                {t.openChat}
               </a>
             </div>
           </li>
@@ -66,7 +106,6 @@ import PixelGrid from "../../shared/PixelGrid/PixelGrid.astro";
           class="contact-pixels"
         />
 
-        {/* Versión vertical: solo se muestra entre 501 y 900px */}
         <PixelGrid
           cols={8}
           rows={14}
@@ -80,43 +119,42 @@ import PixelGrid from "../../shared/PixelGrid/PixelGrid.astro";
     <form name="contact" method="POST" data-netlify="true" netlify class="contact-form">
       <input type="hidden" name="form-name" value="contact" />
 
-      {/* placeholder=" " permite detectar con :placeholder-shown si está vacío */}
       <div class="contact-group">
         <input id="contact-name" name="Name" type="text" placeholder=" " class="contact-field" required />
-        <label for="contact-name" class="contact-label">Nombre</label>
+        <label for="contact-name" class="contact-label">{t.name}</label>
       </div>
 
       <div class="contact-group">
         <input id="contact-email" name="Email" type="email" placeholder=" " class="contact-field" required />
-        <label for="contact-email" class="contact-label">Correo electrónico</label>
+        <label for="contact-email" class="contact-label">{t.emailField}</label>
       </div>
 
       <div class="contact-group">
         <input id="contact-company" name="Company" type="text" placeholder=" " class="contact-field" required />
-        <label for="contact-company" class="contact-label">Nombre de la empresa</label>
+        <label for="contact-company" class="contact-label">{t.company}</label>
       </div>
 
       <div class="contact-group">
         <select id="contact-service" name="service" class="contact-field contact-select" required>
           <option value="" disabled selected hidden></option>
-          <option value="website">Páginas web</option>
-          <option value="ecommerce">E-commerce</option>
-          <option value="system">Sistemas</option>
-          <option value="other">Otro</option>
+          <option value="website">{t.services.website}</option>
+          <option value="ecommerce">{t.services.ecommerce}</option>
+          <option value="system">{t.services.system}</option>
+          <option value="other">{t.services.other}</option>
         </select>
-        <label for="contact-service" class="contact-label">Me gustaría información sobre...</label>
+        <label for="contact-service" class="contact-label">{t.service}</label>
       </div>
 
       <div class="contact-group contact-group--textarea">
         <textarea id="contact-message" name="message" placeholder=" " class="contact-field contact-textarea" rows="9" required></textarea>
-        <label for="contact-message" class="contact-label">Mensaje</label>
+        <label for="contact-message" class="contact-label">{t.message}</label>
       </div>
 
       <p class="contact-consent">
-        Al enviar este formulario aceptas nuestra <a href="/privacidad" class="contact-consent-link">Política de privacidad</a>
+        {t.consent} <a href={getRoute("privacy", lang)} class="contact-consent-link">{t.privacy}</a>
       </p>
 
-      <button type="submit" class="contact-submit">Enviar mensaje</button>
+      <button type="submit" class="contact-submit">{t.submit}</button>
     </form>
   </div>
 </section>

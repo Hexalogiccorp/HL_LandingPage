@@ -1,47 +1,92 @@
 ---
 import "./services.css";
+import { getLang } from "../../../i18n/routes";
 
-const services = [
-  {
-    id: "software",
-    title: "Páginas web y software",
-    description:
-      "Desarrollamos la página web que representa a tu empresa y el sistema de software que ordena cómo trabajas, todo a la medida y desde cero",
-    features: [
-      "Páginas web para tu empresa y E-Commerse",
-      "Programas que reemplazan Excel, papel y WhatsApp",
-      "Desarrollo de APIs y bases de datos",
-      "Desarrollo de Web Apps",
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    title: "Nuestros servicios",
+    subtitle: "Estos son los servicios de Hexalogic para que tu empresa se vea mejor y funcione mejor",
+    tabsLabel: "Servicios",
+    services: [
+      {
+        id: "software",
+        title: "Páginas web y software",
+        description:
+          "Desarrollamos la página web que representa a tu empresa y el sistema de software que ordena cómo trabajas, todo a la medida y desde cero",
+        features: [
+          "Páginas web para tu empresa y e-commerce",
+          "Programas que reemplazan Excel, papel y WhatsApp",
+          "Desarrollo de APIs y bases de datos",
+          "Desarrollo de Web Apps",
+        ],
+        image: "/home/services/desarrollo-de-software.webp",
+        alt: "Código de software en la pantalla de una laptop",
+      },
+      {
+        id: "support",
+        title: "Soporte y consultoría",
+        description:
+          "Si algo falla, nos escribes y lo resolvemos. Y si no tienes claro qué necesita tu empresa, te asesoramos antes de que inviertas",
+        features: [
+          "Atención y prevención de fallas",
+          "Mantenimiento y mejoras de tus proyectos",
+          "Auditoría de sitios web",
+        ],
+        image: "/home/services/consultoria-tecnologica.webp",
+        alt: "Equipo revisando un proyecto de software en una laptop durante una reunión",
+      },
     ],
-    image: "/software-development.webp",
   },
-  {
-    id: "support",
-    title: "Soporte y consultoría",
-    description:
-      "Si algo falla, nos escribes y lo resolvemos. Y si no tienes claro qué necesita tu empresa, te asesoramos antes de que inviertas",
-    features: [
-      "Atención y prevención de fallas",
-      "Mantenimiento y mejoras de tus proyectos",
-      "Auditoría de sitios web",
+  en: {
+    title: "Our services",
+    subtitle: "These are the Hexalogic services that help your business look better and work better",
+    tabsLabel: "Services",
+    services: [
+      {
+        id: "software",
+        title: "Websites and software",
+        description:
+          "We build the website that represents your business and the software system that organizes how you work, all custom-made and from scratch",
+        features: [
+          "Business websites and e-commerce",
+          "Software that replaces spreadsheets, paper and WhatsApp",
+          "API and database development",
+          "Web app development",
+        ],
+        image: "/home/services/desarrollo-de-software.webp",
+        alt: "Software code on a laptop screen",
+      },
+      {
+        id: "support",
+        title: "Support and consulting",
+        description:
+          "If something breaks, message us and we fix it. And if you are not sure what your business needs, we advise you before you invest",
+        features: [
+          "Issue response and prevention",
+          "Maintenance and improvements to your projects",
+          "Website audits",
+        ],
+        image: "/home/services/consultoria-tecnologica.webp",
+        alt: "Team reviewing a software project on a laptop during a meeting",
+      },
     ],
-    image: "/consultancy.webp",
   },
- 
-];
+}[lang];
+
+const services = t.services;
 ---
 
 <section id="servicios" class="services">
   <div class="services-container">
     <div class="services-menu">
       <div class="services-header">
-        <h2 class="services-title">Nuestros servicios</h2>
-        <p class="services-subtitle">
-          Estos son los servicios de Hexalogic para que tu empresa se vea mejor y funcione mejor
-        </p>
+        <h2 class="services-title">{t.title}</h2>
+        <p class="services-subtitle">{t.subtitle}</p>
       </div>
 
-      <div class="services-tabs" role="tablist" aria-label="Servicios">
+      <div class="services-tabs" role="tablist" aria-label={t.tabsLabel}>
         {
           services.map((service, i) => (
             <button
@@ -78,7 +123,7 @@ const services = [
             aria-labelledby={`services-tab-${service.id}`}
             aria-hidden={i === 0 ? "false" : "true"}
           >
-            <img class="services-panel-image" src={service.image} alt="" loading="lazy" />
+            <img class="services-panel-image" src={service.image} alt={service.alt} loading="lazy" />
             <h3 class="services-panel-title">{service.title}</h3>
             <div class="services-panel-body">
               <p class="services-panel-description">{service.description}</p>

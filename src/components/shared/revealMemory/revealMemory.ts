@@ -42,7 +42,7 @@ const startTracking = () => {
 };
 
 export const alreadySeen = (element: Element) => {
-  if (window.location.pathname !== "/") return false;
+  if (!["/", "/en", "/en/"].includes(window.location.pathname)) return false;
   if (seenDepth === null) seenDepth = startTracking();
 
   const top = element.getBoundingClientRect().top + window.scrollY;

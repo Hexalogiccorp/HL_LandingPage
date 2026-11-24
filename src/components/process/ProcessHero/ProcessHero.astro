@@ -1,15 +1,31 @@
 ---
 import "./processHero.css";
+import { getLang } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    titleStart: "Nuestro",
+    highlight: "proceso",
+    text: "Así construimos tu software a la medida, etapa por etapa",
+  },
+  en: {
+    titleStart: "Our",
+    highlight: "process",
+    text: "This is how we build your custom software, stage by stage",
+  },
+}[lang];
 ---
 
 <section class="proc-hero">
-  <img class="proc-hero-image" src="/background.webp" alt="" />
+  <img class="proc-hero-image" src="/process/proceso-encabezado.webp" alt="" fetchpriority="high" />
 
   <div class="proc-hero-content">
     <h1 class="proc-hero-title">
-      Nuestro <span class="proc-hero-highlight">proceso</span>
+      {t.titleStart} <span class="proc-hero-highlight">{t.highlight}</span>
     </h1>
-    <p class="proc-hero-text">Así construimos tu software a la medida, etapa por etapa</p>
+    <p class="proc-hero-text">{t.text}</p>
   </div>
 </section>
 

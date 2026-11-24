@@ -1,5 +1,25 @@
 ---
 import "./pixelBanner.css";
+import { getLang, getRoute } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    titleStart: "Así construimos tu",
+    highlight: "software",
+    titleEnd: "a la medida",
+    text: "Etapas claras, avances constantes y fecha de entrega definida desde el inicio",
+    button: "Ver el proceso",
+  },
+  en: {
+    titleStart: "This is how we build your custom",
+    highlight: "software",
+    titleEnd: "",
+    text: "Clear stages, steady progress and a delivery date set from day one",
+    button: "See the process",
+  },
+}[lang];
 
 const COLS = 14;
 const ROWS = 9;
@@ -68,12 +88,10 @@ const pixels = Array.from({ length: ROWS * COLS }, (_, i) => {
 
   <div class="pixel-banner-content">
     <h2 class="pixel-banner-title">
-      Así construimos tu <span class="pixel-banner-highlight">software</span> a la medida
+      {t.titleStart} <span class="pixel-banner-highlight">{t.highlight}</span>{t.titleEnd && ` ${t.titleEnd}`}
     </h2>
-    <p class="pixel-banner-text">
-      Etapas claras, avances constantes y fecha de entrega definida desde el inicio
-    </p>
-    <a href="/proceso" class="pixel-banner-button">Ver el proceso</a>
+    <p class="pixel-banner-text">{t.text}</p>
+    <a href={getRoute("process", lang)} class="pixel-banner-button">{t.button}</a>
   </div>
 </section>
 

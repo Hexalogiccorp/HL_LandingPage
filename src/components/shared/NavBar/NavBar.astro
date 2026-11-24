@@ -1,5 +1,43 @@
 ---
 import "./navBar.css";
+import { getAlternates, getLang, getRoute, sectionHref } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+const alternates = getAlternates(Astro.url.pathname);
+
+const t = {
+  es: {
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    changeLanguage: "Cambiar idioma",
+    language: "Idioma",
+    links: [
+      { label: "Servicios", href: sectionHref("es", "servicios") },
+      { label: "Proyectos", href: sectionHref("es", "proyectos") },
+      { label: "Precios", href: sectionHref("es", "precios") },
+      { label: "Nosotros", href: getRoute("about", "es") },
+      { label: "Contáctanos", href: sectionHref("es", "contactanos") },
+    ],
+  },
+  en: {
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    changeLanguage: "Change language",
+    language: "Language",
+    links: [
+      { label: "Services", href: sectionHref("en", "servicios") },
+      { label: "Projects", href: sectionHref("en", "proyectos") },
+      { label: "Pricing", href: sectionHref("en", "precios") },
+      { label: "About us", href: getRoute("about", "en") },
+      { label: "Contact us", href: sectionHref("en", "contactanos") },
+    ],
+  },
+}[lang];
+
+const languages = [
+  { code: "es", label: "Español", short: "ES", flag: "/shared/navbar/bandera-costa-rica.webp", href: alternates.es },
+  { code: "en", label: "English", short: "EN", flag: "/shared/navbar/bandera-estados-unidos.webp", href: alternates.en },
+] as const;
 ---
 
 <header class="navbar">
@@ -22,8 +60,8 @@ import "./navBar.css";
   </script>
   <div class="navbar-container">
     <nav class="navbar-inner">
-      <a href="/#inicio" class="navbar-brand">
-        <img class="navbar-brand-icon" src="/isotipo.webp" alt="" />
+      <a href={sectionHref(lang, "inicio")} class="navbar-brand">
+        <img class="navbar-brand-icon" src="/shared/brand/hexalogic-isotipo.webp" alt="" />
         <span class="navbar-brand-title">HEXALOGIC</span>
       </a>
 
@@ -31,9 +69,11 @@ import "./navBar.css";
         id="navbar-burger"
         class="navbar-burger"
         type="button"
-        aria-label="Abrir menú"
+        aria-label={t.openMenu}
         aria-expanded="false"
         aria-controls="navbar-mobile"
+        data-label-open={t.openMenu}
+        data-label-close={t.closeMenu}
       >
         <span class="navbar-burger-line"></span>
         <span class="navbar-burger-line"></span>
@@ -41,11 +81,7 @@ import "./navBar.css";
       </button>
 
       <div class="navbar-links">
-        <a href="/#servicios" class="navbar-link">Servicios</a>
-        <a href="/#proyectos" class="navbar-link">Proyectos</a>
-        <a href="/#precios" class="navbar-link">Precios</a>
-        <a href="/sobre-nosotros" class="navbar-link">Nosotros</a>
-        <a href="/#contactanos" class="navbar-link">Contáctanos</a>
+        {t.links.map((link) => <a href={link.href} class="navbar-link">{link.label}</a>)}
 
         <div class="navbar-lang">
           <button
@@ -55,24 +91,29 @@ import "./navBar.css";
             aria-haspopup="true"
             aria-expanded="false"
             aria-controls="navbar-lang-dropdown"
-            aria-label="Cambiar idioma"
+            aria-label={t.changeLanguage}
           >
-            <img src="/navbar-lang-icon.webp" alt="" class="navbar-lang-icon" />
-            <span id="navbar-lang-current" class="navbar-lang-current">ES</span>
+            <img src="/shared/navbar/icono-idioma.webp" alt="" class="navbar-lang-icon" />
+            <span class="navbar-lang-current">{lang.toUpperCase()}</span>
           </button>
           <ul id="navbar-lang-dropdown" class="navbar-lang-dropdown" role="menu">
-            <li role="none">
-              <button type="button" class="navbar-lang-option" role="menuitem" data-lang="es">
-                <img src="/cr-flag.webp" alt="" class="navbar-lang-flag" />
-                Español
-              </button>
-            </li>
-            <li role="none">
-              <button type="button" class="navbar-lang-option" role="menuitem" data-lang="en">
-                <img src="/usa-flag.webp" alt="" class="navbar-lang-flag" />
-                English
-              </button>
-            </li>
+            {
+              languages.map((language) => (
+                <li role="none">
+                  <a
+                    href={language.href}
+                    hreflang={language.code}
+                    lang={language.code}
+                    class:list={["navbar-lang-option", { "navbar-lang-option--active": language.code === lang }]}
+                    role="menuitem"
+                    aria-current={language.code === lang ? "true" : undefined}
+                  >
+                    <img src={language.flag} alt="" class="navbar-lang-flag" />
+                    {language.label}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </div>
       </div>
@@ -81,27 +122,31 @@ import "./navBar.css";
 
   <div id="navbar-mobile" class="navbar-mobile">
     <div class="navbar-mobile-links">
-      <a href="/#servicios" class="navbar-mobile-link">Servicios</a>
-      <a href="/#proyectos" class="navbar-mobile-link">Proyectos</a>
-      <a href="/#precios" class="navbar-mobile-link">Precios</a>
-      <a href="/sobre-nosotros" class="navbar-mobile-link">Nosotros</a>
-      <a href="/#contactanos" class="navbar-mobile-link">Contáctanos</a>
+      {t.links.map((link) => <a href={link.href} class="navbar-mobile-link">{link.label}</a>)}
     </div>
 
     <div class="navbar-mobile-lang">
       <span class="navbar-mobile-lang-label">
-        <img src="/navbar-lang-icon.webp" alt="" class="navbar-lang-icon" />
-        Idioma
+        <img src="/shared/navbar/icono-idioma.webp" alt="" class="navbar-lang-icon" />
+        {t.language}
       </span>
-      <div class="navbar-mobile-lang-switch" role="group" aria-label="Cambiar idioma">
-        <button type="button" class="navbar-mobile-lang-option" data-lang="es" aria-pressed="false">
-          <img src="/cr-flag.webp" alt="" class="navbar-lang-flag" />
-          ES
-        </button>
-        <button type="button" class="navbar-mobile-lang-option" data-lang="en" aria-pressed="false">
-          <img src="/usa-flag.webp" alt="" class="navbar-lang-flag" />
-          EN
-        </button>
+      <div class="navbar-mobile-lang-switch" role="group" aria-label={t.changeLanguage}>
+        {
+          languages.map((language) => (
+            <a
+              href={language.href}
+              hreflang={language.code}
+              lang={language.code}
+              class:list={["navbar-mobile-lang-option", { "navbar-mobile-lang-option--active": language.code === lang }]}
+              data-lang={language.code}
+              aria-label={language.label}
+              aria-current={language.code === lang ? "true" : undefined}
+            >
+              <img src={language.flag} alt="" class="navbar-lang-flag" />
+              {language.short}
+            </a>
+          ))
+        }
       </div>
     </div>
   </div>

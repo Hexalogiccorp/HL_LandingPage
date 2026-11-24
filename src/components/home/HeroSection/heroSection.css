@@ -150,7 +150,7 @@
   max-width: 1250px;
   margin: 0 auto;
 
-  --hero-text-start: 1.5s;
+  --hero-text-start: 0.4s;
   --hero-text-stagger: 0.2s;
 }
 

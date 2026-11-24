@@ -1,6 +1,17 @@
-<div class="alert-container">Mensaje enviado con éxito</div>
+---
+import { getLang } from "../../../i18n/routes";
 
-<div class="alert-container-error">Error al enviar correo</div>
+const lang = getLang(Astro.url);
+
+const t = {
+  es: { success: "Mensaje enviado con éxito", error: "Error al enviar correo" },
+  en: { success: "Message sent successfully", error: "There was an error sending your message" },
+}[lang];
+---
+
+<div class="alert-container">{t.success}</div>
+
+<div class="alert-container-error">{t.error}</div>
 
 <style>
   .alert-container,

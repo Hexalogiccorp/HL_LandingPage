@@ -2,6 +2,8 @@
 import "./index.css";
 import NavBar from "../components/shared/NavBar/NavBar.astro";
 import Footer from "../components/shared/footer/Footer.astro";
+import { getAlternates, getLang } from "../i18n/routes";
+
 interface Props {
   title: string;
   description: string;
@@ -9,26 +11,36 @@ interface Props {
 }
 
 const { title, description, path = "/" } = Astro.props;
+const lang = getLang(Astro.url);
+const alternates = getAlternates(path);
 
 const SITE_URL = "https://hexalogiccorp.com";
 const url = new URL(path, SITE_URL).href;
-const image = `${SITE_URL}/socialMediaLogo.png`;
+const image = `${SITE_URL}/shared/brand/hexalogic-vista-previa.png`;
+
+const keywords = {
+  es: "páginas web para empresas, desarrollo web, e-commerce, tiendas en línea, sistemas a la medida, software a la medida, soporte web, consultoría tecnológica, Costa Rica, Latinoamérica",
+  en: "business websites, web development, e-commerce, online stores, custom systems, custom software, website support, technology consulting, Costa Rica, Latin America",
+}[lang];
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <link rel="icon" type="image/webp" href="/shared/brand/hexalogic-favicon.webp" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content="Hexalogic" />
-    <meta name="keywords" content="desarrollo de software, software a medida, aplicaciones web, desarrollo web, Costa Rica, aplicaciones móviles, UX UI, branding" />
+    <meta name="keywords" content={keywords} />
     <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="es" href={new URL(alternates.es, SITE_URL).href} />
+    <link rel="alternate" hreflang="en" href={new URL(alternates.en, SITE_URL).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.es, SITE_URL).href} />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />
@@ -37,7 +49,8 @@ const image = `${SITE_URL}/socialMediaLogo.png`;
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="es_CR" />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "es_CR"} />
+    <meta property="og:locale:alternate" content={lang === "en" ? "es_CR" : "en_US"} />
     <meta property="og:site_name" content="HEXALOGIC" />
 
     <meta name="twitter:card" content="summary_large_image" />
