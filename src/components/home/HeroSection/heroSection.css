@@ -399,7 +399,15 @@
   }
 }
 
+.hero--paused .hero-bg {
+  animation-play-state: paused;
+}
+
 @media (max-width: 768px) {
+  .hero-bg {
+    animation: none;
+  }
+
   .hero {
     padding: 5rem 0 9rem;
     min-height: 100svh;
