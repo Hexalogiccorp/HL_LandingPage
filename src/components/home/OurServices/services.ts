@@ -48,29 +48,44 @@ const initTabs = (section: HTMLElement) => {
 
 const REVEAL_DURATION = 3000;
 
-const onEnterView = (target: Element | null, callback: () => void) => {
-  if (!target) return;
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      callback();
-      observer.disconnect();
-    },
-    { rootMargin: "0px 0px -15% 0px" },
-  );
-  observer.observe(target);
-};
+const REVEAL_GROUPS = [
+  { selector: ".services-header", className: "services--header-in" },
+  { selector: ".services-panels", className: "services--panels-in" },
+  { selector: ".services-tabs", className: "services--tabs-in" },
+];
 
 const initReveal = (section: HTMLElement) => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (alreadySeen(section.querySelector(".services-header") ?? section)) return;
+
+  const pending = REVEAL_GROUPS.flatMap((group) => {
+    const target = section.querySelector(group.selector);
+    if (!target || alreadySeen(target)) {
+      section.classList.add(group.className);
+      return [];
+    }
+    return [{ ...group, target }];
+  });
+  if (!pending.length) return;
 
   section.classList.add("services--reveal");
+  let remaining = pending.length;
 
-  onEnterView(section.querySelector(".services-header"), () => {
-    section.classList.add("services--in-view");
-    setTimeout(() => section.classList.remove("services--reveal"), REVEAL_DURATION);
-  });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const group = pending.find((item) => item.target === entry.target);
+        if (group) section.classList.add(group.className);
+        observer.unobserve(entry.target);
+        remaining -= 1;
+        if (remaining === 0) {
+          setTimeout(() => section.classList.remove("services--reveal"), REVEAL_DURATION);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -15% 0px" },
+  );
+  pending.forEach((group) => observer.observe(group.target));
 };
 
 export function initServices() {

@@ -8,9 +8,8 @@ const t = {
   es: {
     title: "Testimonios",
     subtitle: "Empresas que ya dieron el paso cuentan su experiencia en sus propias palabras",
-    tabsLabel: "Testimonios",
-    tabLabel: "Testimonio de",
-    allianceLabel: "alianza estratégica",
+    prev: "Testimonio anterior",
+    next: "Siguiente testimonio",
     badge: "Aliado estratégico",
     project: "Proyecto",
     of: "de",
@@ -30,9 +29,8 @@ const t = {
   en: {
     title: "Testimonials",
     subtitle: "Businesses that already took the step share their experience in their own words",
-    tabsLabel: "Testimonials",
-    tabLabel: "Testimonial from",
-    allianceLabel: "strategic alliance",
+    prev: "Previous testimonial",
+    next: "Next testimonial",
     badge: "Strategic partner",
     project: "Project",
     of: "at",
@@ -86,37 +84,27 @@ const testimonials = people.map((person, i) => ({ ...person, ...t.entries[i] }))
               src={item.image}
               alt={`${item.name}, ${item.role} ${t.of} ${item.project.name}`}
               loading="lazy"
+              data-alliance={String(item.alliance)}
             />
           ))
         }
-      </div>
 
-      <svg class="tst-clip-defs" aria-hidden="true" focusable="false">
-        <clipPath id="tst-photo-clip" clipPathUnits="objectBoundingBox">
-          <path
-            d="M0 0H1V0.516H0.371C0.371 0.686 0.653 0.824 1 0.824V1C0.448 1 0 0.733 0 0.516Z"
-          ></path>
-        </clipPath>
-      </svg>
-
-      <div class="tst-content">
-        <div class="tst-tabs" role="tablist" aria-label={t.tabsLabel}>
+        <div class="tst-captions">
           {
             testimonials.map((item, i) => (
-              <button
-                type="button"
-                class:list={["tst-tab", { "tst-active": i === 0, "tst-tab--alliance": item.alliance }]}
-                role="tab"
-                aria-selected={i === 0 ? "true" : "false"}
-                aria-label={`${t.tabLabel} ${item.name}${item.alliance ? ` (${t.allianceLabel})` : ""}`}
-                data-alliance={String(item.alliance)}
+              <p
+                class:list={["tst-caption", { "tst-active": i === 0 }]}
+                aria-hidden={i === 0 ? "false" : "true"}
               >
-                {i + 1}
-              </button>
+                <span class="tst-caption-name">{item.name}</span>
+                <span class="tst-caption-role">{item.role}</span>
+              </p>
             ))
           }
         </div>
+      </div>
 
+      <div class="tst-content">
         <div class="tst-card">
           <svg class="tst-quote-icon" viewBox="0 0 96 64" aria-hidden="true">
             <path d="M0 0h38v34c0 17-11 28-30 30v-14c9-2 14-7 14-16H0z" fill="currentColor"></path>
@@ -142,6 +130,21 @@ const testimonials = people.map((person, i) => ({ ...person, ...t.entries[i] }))
               ))
             }
           </div>
+
+          {testimonials.length > 1 && (
+            <div class="tst-nav">
+              <button type="button" class="tst-arrow" data-step="-1" aria-label={t.prev}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="tst-arrow" data-step="1" aria-label={t.next}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
 
         <div class="tst-footer">
@@ -152,8 +155,6 @@ const testimonials = people.map((person, i) => ({ ...person, ...t.entries[i] }))
                   class:list={["tst-author-item", { "tst-active": i === 0 }]}
                   aria-hidden={i === 0 ? "false" : "true"}
                 >
-                  <p class="tst-name">{item.name}</p>
-                  <p class="tst-role">{item.role}</p>
                   <p class="tst-project">
                     {t.project}:{" "}
                     <a

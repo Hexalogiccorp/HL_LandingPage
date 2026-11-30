@@ -21,24 +21,28 @@ const ERROR_ANIMATION = `
   errorGlowOff 0.6s ease 3s forwards
 `;
 
-const REVEAL_DURATION = 2500;
-
 const initReveal = (section: HTMLElement) => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (alreadySeen(section.querySelector(".contact-title") ?? section)) return;
 
-  section.classList.add("contact--reveal");
+  const targets = section.querySelectorAll<HTMLElement>(
+    ".contact-title, .contact-subtitle, .contact-detail, .contact-group, .contact-consent, .contact-submit",
+  );
 
   const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      section.classList.add("contact--in-view");
-      setTimeout(() => section.classList.remove("contact--reveal"), REVEAL_DURATION);
-      observer.disconnect();
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("contact-visible");
+        observer.unobserve(entry.target);
+      });
     },
-    { rootMargin: "0px 0px -15% 0px" },
+    { rootMargin: "0px 0px -10% 0px" },
   );
-  observer.observe(section.querySelector(".contact-title") ?? section);
+  targets.forEach((el) => {
+    if (alreadySeen(el)) el.classList.add("contact-visible");
+    else observer.observe(el);
+  });
+  section.classList.add("contact--reveal");
 };
 
 export function initContactForm() {

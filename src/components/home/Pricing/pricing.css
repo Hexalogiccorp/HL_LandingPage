@@ -40,26 +40,25 @@
   font-weight: 500;
 }
 
-.pricing--reveal:not(.pricing--in-view) :is(.pricing-title, .pricing-subtitle, .pricing-note) {
+.pricing--reveal :is(.pricing-title, .pricing-subtitle, .pricing-note):not(.pricing-visible) {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
 }
 
-.pricing--reveal:not(.pricing--in-view) .pricing-card {
+.pricing--reveal .pricing-card:not(.pricing-visible) {
   opacity: 0;
   transform: translate3d(0, 40px, 0);
 }
 
-.pricing--reveal.pricing--in-view :is(.pricing-title, .pricing-subtitle, .pricing-note) {
+.pricing--reveal :is(.pricing-title, .pricing-subtitle, .pricing-note).pricing-visible {
   transition:
     opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
     transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.pricing--reveal.pricing--in-view .pricing-subtitle { transition-delay: 0.15s; }
-.pricing--reveal.pricing--in-view .pricing-note { transition-delay: 0.6s; }
+.pricing--reveal .pricing-subtitle.pricing-visible { transition-delay: 0.15s; }
 
-.pricing--reveal.pricing--in-view .pricing-card {
+.pricing--reveal .pricing-card.pricing-visible {
   transition:
     opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--pricing-card-delay, 0s),
     transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) var(--pricing-card-delay, 0s),
@@ -67,9 +66,8 @@
     border-color 0.5s ease;
 }
 
-.pricing--reveal.pricing--in-view .pricing-card:nth-child(1) { --pricing-card-delay: 0.3s; }
-.pricing--reveal.pricing--in-view .pricing-card:nth-child(2) { --pricing-card-delay: 0.45s; }
-.pricing--reveal.pricing--in-view .pricing-card:nth-child(3) { --pricing-card-delay: 0.6s; }
+.pricing--reveal .pricing-card:nth-child(2).pricing-visible { --pricing-card-delay: 0.15s; }
+.pricing--reveal .pricing-card:nth-child(3).pricing-visible { --pricing-card-delay: 0.3s; }
 
 .pricing-grid {
   display: grid;

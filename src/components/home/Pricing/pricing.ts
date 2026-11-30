@@ -1,22 +1,25 @@
 import { alreadySeen } from "../../shared/revealMemory/revealMemory";
 
-const REVEAL_DURATION = 2500;
-
 const initReveal = (section: HTMLElement) => {
-  if (alreadySeen(section.querySelector(".pricing-title") ?? section)) return;
-
-  section.classList.add("pricing--reveal");
+  const targets = section.querySelectorAll<HTMLElement>(
+    ".pricing-title, .pricing-subtitle, .pricing-card, .pricing-note",
+  );
 
   const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
-      section.classList.add("pricing--in-view");
-      setTimeout(() => section.classList.remove("pricing--reveal"), REVEAL_DURATION);
-      observer.disconnect();
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("pricing-visible");
+        observer.unobserve(entry.target);
+      });
     },
-    { rootMargin: "0px 0px -15% 0px" },
+    { rootMargin: "0px 0px -10% 0px" },
   );
-  observer.observe(section.querySelector(".pricing-title") ?? section);
+  targets.forEach((el) => {
+    if (alreadySeen(el)) el.classList.add("pricing-visible");
+    else observer.observe(el);
+  });
+  section.classList.add("pricing--reveal");
 };
 
 const ACTIVE_CLASS = "pricing-card--active";
