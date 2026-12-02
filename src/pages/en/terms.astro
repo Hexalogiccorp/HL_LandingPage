@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LegalPage, { type LegalSection } from "../../components/legal/LegalPage/LegalPage.astro";
+import { getRoute } from "../../i18n/routes";
+
+const EMAIL = `<a href="mailto:hexalogiccorp@gmail.com">hexalogiccorp@gmail.com</a>`;
+
+const sections: LegalSection[] = [
+  {
+    id: "acceptance",
+    title: "Acceptance of the terms",
+    paragraphs: [
+      "These terms govern the use of the HEXALOGIC website. By browsing it, you accept these conditions. If you do not agree with them, please do not use the site.",
+    ],
+  },
+  {
+    id: "site",
+    title: "About this site",
+    paragraphs: [
+      "This site is informational: it presents our services, projects and way of working, and lets you get in touch with us. Using the site does not by itself create any business relationship or obligation to hire our services.",
+    ],
+  },
+  {
+    id: "pricing",
+    title: "Pricing and proposals",
+    paragraphs: [
+      "Published prices are for reference and represent the starting point of each service. The final price, scope, timelines and conditions of each project are defined in a formal proposal agreed in writing with each client.",
+      "If there is any difference between the information on this site and what is agreed in the proposal or contract, what was agreed with the client always prevails.",
+    ],
+  },
+  {
+    id: "projects",
+    title: "Client projects and brands",
+    paragraphs: [
+      "The client projects, names, logos and testimonials shown on the site are presented as part of our portfolio. The brands belong to their respective owners.",
+    ],
+  },
+  {
+    id: "intellectual-property",
+    title: "Intellectual property",
+    paragraphs: [
+      "The design, text, animations, graphics, code and logo of this site are the property of HEXALOGIC. They may not be copied, reproduced or used for commercial purposes without our written permission.",
+    ],
+  },
+  {
+    id: "use",
+    title: "Acceptable use",
+    paragraphs: ["By using the site, you agree not to:"],
+    items: [
+      "Send false information or someone else’s information through the contact form",
+      "Use the form to send unsolicited advertising or malicious content",
+      "Attempt to access the site without authorization or interfere with how it works",
+    ],
+  },
+  {
+    id: "links",
+    title: "Links to other sites",
+    paragraphs: [
+      "The site includes links to client websites and social networks that we do not manage. We are not responsible for their content, availability or privacy policies.",
+    ],
+  },
+  {
+    id: "liability",
+    title: "Limitation of liability",
+    paragraphs: [
+      "We strive to keep the information on the site accurate and up to date, but it may contain errors or change without notice. We also do not guarantee that the site will be available without interruption. HEXALOGIC is not responsible for decisions made solely on the basis of the information published on this site.",
+    ],
+  },
+  {
+    id: "privacy",
+    title: "Privacy",
+    paragraphs: [
+      `The processing of the data you send us through the contact form is governed by our <a href="${getRoute("privacy", "en")}">Privacy policy</a>.`,
+    ],
+  },
+  {
+    id: "changes",
+    title: "Changes to these terms",
+    paragraphs: [
+      "We may modify these terms at any time. Changes apply from the moment they are published on this page, along with the date of the last update.",
+    ],
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    paragraphs: [`If you have questions about these terms, write to us at ${EMAIL}.`],
+  },
+];
+---
+
+<BaseLayout
+  title="Terms and conditions | HEXALOGIC"
+  description="Read the terms and conditions for using the Hexalogic website."
+  path="/en/terms"
+>
+  <main>
+    <LegalPage
+      title="Terms and"
+      highlight="conditions"
+      intro="The conditions for using our website and how its content relates to our services"
+      updated="November 2, 2026"
+      sections={sections}
+    />
+  </main>
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import "./ourTeam.css";
+import { getLang } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    title: "Las personas detrás de tu proyecto",
+    subtitle:
+      "Somos los fundadores de HEXALOGIC. Hablarás directamente con nosotros, sin intermediarios, desde la primera reunión hasta después de la entrega.",
+    of: "de",
+    members: [
+      {
+        name: "Dylan Castillo",
+        role: "Fundador",
+        bio: [
+          "Dylan es la persona con la que hablarás durante todo el proyecto. Responde tus mensajes, te mantiene al tanto de cada avance y participa en la construcción de tu solución de principio a fin.",
+          "“Un proyecto no termina cuando se entrega, termina cuando le funciona a tu negocio.”",
+        ],
+        image: "/home/team/dylan-castillo.webp",
+      },
+      {
+        name: "Diego Duarte",
+        role: "Fundador",
+        bio: [
+          "Diego trabaja en cada proyecto junto a Dylan, desde la idea hasta la entrega, cuidando que cada detalle de tu solución funcione como esperas.",
+          "“Prefiero decirte la verdad sobre lo que necesitas, aunque sea menos de lo que pensabas pedir.”",
+        ],
+        image: "/home/team/diego-duarte.webp",
+      },
+    ],
+  },
+  en: {
+    title: "The people behind your project",
+    subtitle:
+      "We are the founders of HEXALOGIC. You will talk directly with us, with no middlemen, from the first meeting until well after launch.",
+    of: "of",
+    members: [
+      {
+        name: "Dylan Castillo",
+        role: "Founder",
+        bio: [
+          "Dylan is the person you will talk to throughout your project. He answers your messages, keeps you updated on every step and helps build your solution from start to finish.",
+          "“A project isn’t finished when it’s delivered, it’s finished when it works for your business.”",
+        ],
+        image: "/home/team/dylan-castillo.webp",
+      },
+      {
+        name: "Diego Duarte",
+        role: "Founder",
+        bio: [
+          "Diego works on every project alongside Dylan, from the first idea to launch, making sure every detail of your solution works the way you expect.",
+          "“I would rather tell you the truth about what you need, even if it’s less than you planned to ask for.”",
+        ],
+        image: "/home/team/diego-duarte.webp",
+      },
+    ],
+  },
+}[lang];
+
+const members = t.members;
+
+const BAR_COUNT = 13;
+---
+
+<section id="equipo" class="ourteam">
+  <div class="ourteam-container">
+    <h2 class="ourteam-title">{t.title}</h2>
+    <p class="ourteam-subtitle">{t.subtitle}</p>
+
+    {
+      members.map((member, i) => (
+        <article class:list={["ourteam-member", { "ourteam-member--reverse": i % 2 === 1 }]}>
+          <div class="ourteam-info">
+            <div class="ourteam-panel">
+              <div>
+                <h3 class="ourteam-name">{member.name}</h3>
+                <p class="ourteam-role">{member.role}</p>
+              </div>
+
+              <div class="ourteam-bios">
+                {member.bio.map((paragraph) => (
+                  <p class="ourteam-bio">{paragraph}</p>
+                ))}
+              </div>
+
+              <div class="ourteam-brand">
+                <img class="ourteam-logo" src="/shared/brand/hexalogic-logo.webp" alt="HEXALOGIC" loading="lazy" />
+                <span class="ourteam-line" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ourteam-photo">
+            <div class="ourteam-photo-bg" style={`--ourteam-bar-count: ${BAR_COUNT}`} aria-hidden="true">
+              {Array.from({ length: BAR_COUNT }, (_, i) => (
+                <span class="ourteam-bar" style={`--ourteam-bar-index: ${i}`} />
+              ))}
+            </div>
+            <img class="ourteam-photo-image" src={member.image} alt={`${member.name}, ${member.role.toLowerCase()} ${t.of} HEXALOGIC`} loading="lazy" />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { initOurTeam } from "./ourTeam";
+  initOurTeam();
+</script>

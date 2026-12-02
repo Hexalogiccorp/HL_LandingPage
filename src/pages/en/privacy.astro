@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LegalPage, { type LegalSection } from "../../components/legal/LegalPage/LegalPage.astro";
+
+const EMAIL = `<a href="mailto:hexalogiccorp@gmail.com">hexalogiccorp@gmail.com</a>`;
+
+const sections: LegalSection[] = [
+  {
+    id: "controller",
+    title: "Data controller",
+    paragraphs: [
+      `HEXALOGIC is responsible for the personal data it receives through this website. For any questions about this policy, you can write to us at ${EMAIL}.`,
+    ],
+  },
+  {
+    id: "data",
+    title: "Data we collect",
+    paragraphs: ["We only collect the data you voluntarily send us through the contact form:"],
+    items: [
+      "Name",
+      "Email address",
+      "Company name",
+      "Service you are requesting information about",
+      "The message you write to us",
+    ],
+    closing:
+      "In addition, the provider that hosts the site may automatically record basic technical data, such as your IP address and browser type, for security purposes and to keep the service running.",
+  },
+  {
+    id: "purpose",
+    title: "How we use your data",
+    paragraphs: ["We use the information you share with us only to:"],
+    items: [
+      "Answer your inquiry and give you the information you requested",
+      "Schedule the initial meeting and prepare a proposal for your project",
+      "Follow up on the conversation while you consider working with us",
+    ],
+    closing:
+      "We do not use your data to send you advertising without your permission, and <strong>we never sell it or share it with third parties</strong> for commercial purposes.",
+  },
+  {
+    id: "consent",
+    title: "Consent",
+    paragraphs: [
+      "By submitting the contact form, you authorize us to process your data for the purposes described in this policy. You can withdraw this authorization at any time by writing to the email address above.",
+    ],
+  },
+  {
+    id: "providers",
+    title: "Providers that help us operate",
+    paragraphs: [
+      "To run the site, we rely on service providers that may store or process your data on our behalf, on servers located outside your country:",
+    ],
+    items: [
+      "<strong>Netlify</strong>, which hosts this website and receives the messages sent through the form",
+      "<strong>Our email provider</strong>, through which we answer your inquiries",
+    ],
+    closing:
+      "These providers only process the information needed to provide their service. Beyond them, we would only share your data if a competent authority requires it under the law.",
+  },
+  {
+    id: "retention",
+    title: "How long we keep your data",
+    paragraphs: [
+      "We keep your data while we stay in contact with you and for up to 12 months after our last communication. If we end up working together, we will keep it for the duration of the business relationship and for as long as our legal obligations require. After that, we delete it.",
+    ],
+  },
+  {
+    id: "rights",
+    title: "Your rights",
+    paragraphs: ["At any time you can ask us to:"],
+    items: [
+      "Tell you what data we have about you and how we use it",
+      "Correct or update any data that is inaccurate",
+      "Delete your data",
+      "Stop sending you communications",
+    ],
+    closing: `To exercise any of these rights, write to us at ${EMAIL} and we will respond within 10 business days at most.`,
+  },
+  {
+    id: "security",
+    title: "Security",
+    paragraphs: [
+      "The site uses an encrypted connection (HTTPS), and only the members of our team who need to handle your inquiry have access to your data. Although we apply reasonable measures to protect it, no system on the internet is completely infallible.",
+    ],
+  },
+  {
+    id: "cookies",
+    title: "Cookies",
+    paragraphs: [
+      "This site currently does not use analytics, advertising or tracking cookies. If we add any in the future, we will update this policy and let you know before using them.",
+    ],
+  },
+  {
+    id: "minors",
+    title: "Minors",
+    paragraphs: [
+      "Our services are aimed at businesses and professionals. We do not knowingly collect data from minors.",
+    ],
+  },
+  {
+    id: "changes",
+    title: "Changes to this policy",
+    paragraphs: [
+      "We may update this policy to reflect changes to the site or to applicable regulations. We will publish any changes on this page along with the date of the last update.",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Privacy policy | HEXALOGIC"
+  description="Learn how Hexalogic collects, uses and protects the personal data you share with us through our website."
+  path="/en/privacy"
+>
+  <main>
+    <LegalPage
+      title="Privacy"
+      highlight="policy"
+      intro="We explain what data we collect when you contact us, what we use it for and how you can decide about it"
+      updated="November 2, 2026"
+      sections={sections}
+    />
+  </main>
+</BaseLayout>

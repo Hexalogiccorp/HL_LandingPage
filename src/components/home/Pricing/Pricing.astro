@@ -1,0 +1,217 @@
+---
+import "./pricing.css";
+import { getLang } from "../../../i18n/routes";
+
+type Plan = {
+  name: string;
+  idealFor: string;
+  priceFrom?: string;
+  price: string;
+  description: string;
+  features: string[];
+  benefits: string[];
+};
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    title: "Precios",
+    subtitle: "Mejoremos tu empresa con precios base claros desde el inicio, para que inviertas con certeza",
+    from: "Desde",
+    selected: "Plan seleccionado",
+    benefitsTitle: "Beneficios",
+    button: "Contratar",
+    noteStrong: "Todos los planes incluyen",
+    note: "conexión segura (HTTPS) y soporte gratis durante el primer mes después del lanzamiento",
+    plans: [
+      {
+        name: "Páginas web",
+        idealFor: "Para empresas que quieren ser referentes en su mercado",
+        price: "$400",
+        description: "Una presencia digital que transmite autoridad desde el primer clic.",
+        features: [
+          "Diseño personalizado, sin plantillas",
+          "Adaptada a celular, tablet y computadora",
+          "Desarrollo y publicación del sitio",
+        ],
+        benefits: ["Tu dirección web (tuempresa.com) gratis el primer año"],
+      },
+      {
+        name: "E-commerce",
+        idealFor: "Para marcas listas para dominar su mercado en línea",
+        price: "$1200",
+        description: "Una tienda que vende con la imagen de una empresa establecida.",
+        features: [
+          "Diseño personalizado, sin plantillas",
+          "Catálogo de productos y carrito de compras",
+          "Pagos en línea",
+        ],
+        benefits: [
+          "Tu dirección web (tuempresa.com) gratis el primer año",
+          "Cobra con tarjeta desde el primer día",
+          "Te enseñamos a gestionar tus productos y pedidos",
+        ],
+      },
+      {
+        name: "Sistemas",
+        idealFor: "Para empresas que quieren control total de su operación",
+        priceFrom: "Bajo",
+        price: "Cotización",
+        description: "Software a la medida que pone cada proceso de tu negocio en tus manos.",
+        features: [
+          "Desarrollado según tus procesos",
+          "Acceso seguro con usuarios y permisos",
+          "Integración con otras herramientas",
+        ],
+        benefits: [
+          "Tu equipo aprende a usarlo desde el primer día",
+          "Una guía clara para resolver dudas sin depender de nadie",
+          "Tu información respaldada y protegida",
+        ],
+      },
+    ] as Plan[],
+  },
+  en: {
+    title: "Pricing",
+    subtitle: "Let’s improve your business with clear base prices from the start, so you can invest with confidence",
+    from: "From",
+    selected: "Selected plan",
+    benefitsTitle: "Benefits",
+    button: "Get started",
+    noteStrong: "All plans include",
+    note: "a secure connection (HTTPS) and free support during the first month after launch",
+    plans: [
+      {
+        name: "Websites",
+        idealFor: "For businesses that want to lead their market",
+        price: "$400",
+        description: "A digital presence that conveys authority from the very first click.",
+        features: [
+          "Custom design, no templates",
+          "Optimized for phone, tablet and desktop",
+          "Site development and publishing",
+        ],
+        benefits: ["Your web address (yourbusiness.com) free for the first year"],
+      },
+      {
+        name: "E-commerce",
+        idealFor: "For brands ready to lead their market online",
+        price: "$1200",
+        description: "An online store that sells with the image of an established business.",
+        features: [
+          "Custom design, no templates",
+          "Product catalog and shopping cart",
+          "Online payments",
+        ],
+        benefits: [
+          "Your web address (yourbusiness.com) free for the first year",
+          "Accept card payments from day one",
+          "We teach you how to manage your products and orders",
+        ],
+      },
+      {
+        name: "Systems",
+        idealFor: "For businesses that want full control of their operations",
+        priceFrom: "Upon",
+        price: "Request",
+        description: "Custom software that puts every process of your business in your hands.",
+        features: [
+          "Built around your processes",
+          "Secure access with users and permissions",
+          "Integration with other tools",
+        ],
+        benefits: [
+          "Your team learns to use it from day one",
+          "A clear guide to solve questions without depending on anyone",
+          "Your information backed up and protected",
+        ],
+      },
+    ] as Plan[],
+  },
+}[lang];
+
+const plans = t.plans;
+
+const FILL_COLS = 10;
+const FILL_ROWS = 16;
+
+const noise = (c: number, r: number) => {
+  const s = Math.sin(c * 127.1 + r * 311.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+
+const fillDelays = Array.from({ length: FILL_COLS * FILL_ROWS }, (_, i) => {
+  const c = i % FILL_COLS;
+  const rowFromBottom = FILL_ROWS - 1 - Math.floor(i / FILL_COLS);
+  return (rowFromBottom * 0.035 + noise(c, rowFromBottom) * 0.12).toFixed(3);
+});
+---
+
+<section id="precios" class="pricing">
+  <div class="pricing-container">
+    <h2 class="pricing-title">{t.title}</h2>
+    <p class="pricing-subtitle">{t.subtitle}</p>
+
+    <div class="pricing-grid">
+      {
+        plans.map((plan) => (
+          <article class="pricing-card">
+            <div
+              class="pricing-card-fill"
+              style={`--pricing-fill-cols: ${FILL_COLS}; --pricing-fill-rows: ${FILL_ROWS}`}
+              aria-hidden="true"
+            >
+              {fillDelays.map((delay) => (
+                <span style={`--pricing-fill-delay: ${delay}s`} />
+              ))}
+            </div>
+            <img class="pricing-card-logo" src="/home/pricing/isotipo-precios.png" alt="" aria-hidden="true" />
+            <img class="pricing-card-logo pricing-card-logo--dark" src="/home/pricing/isotipo-precios.png" alt="" aria-hidden="true" />
+            <span class="pricing-selected" aria-hidden="true">{t.selected}</span>
+
+            <h3 class="pricing-name">{plan.name}</h3>
+            <p class="pricing-ideal">{plan.idealFor}</p>
+            <p class="pricing-price">
+              <span class="pricing-price-from">{plan.priceFrom ?? t.from}</span>
+              {plan.price}
+            </p>
+            <p class="pricing-description">{plan.description}</p>
+
+            <ul class="pricing-features">
+              {plan.features.map((feature) => (
+                <li class="pricing-feature">
+                  <svg class="pricing-check" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="11" fill="currentColor"></circle>
+                    <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <p class="pricing-benefits-title">{t.benefitsTitle}</p>
+            <ul class="pricing-benefits">
+              {plan.benefits.map((benefit) => (
+                <li>{benefit}</li>
+              ))}
+            </ul>
+
+            <a href="#contactanos" class="pricing-button">
+              {t.button}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="pricing-note">
+      <strong>{t.noteStrong}</strong> {t.note}
+    </p>
+  </div>
+</section>
+
+<script>
+  import { initPricing } from "./pricing";
+  initPricing();
+</script>
