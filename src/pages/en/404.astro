@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NotFound from "../../components/not-found/NotFound/NotFound.astro";
+---
+
+<BaseLayout
+  title="Page not found | HEXALOGIC"
+  description="The page you are looking for doesn’t exist or has moved. Go back to the Hexalogic home page."
+  path="/en/404"
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <main>
+    <NotFound />
+  </main>
+</BaseLayout>
