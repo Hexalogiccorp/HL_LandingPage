@@ -1,0 +1,244 @@
+---
+import "./portFolio.css";
+import { getLang } from "../../../i18n/routes";
+
+type Project = {
+  title: string;
+  category: string;
+  description: string;
+  url?: string;
+  alliance: boolean;
+  video?: { hevc?: string; webm?: string };
+  poster?: string;
+  centered?: boolean;
+};
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    title: "Proyectos destacados",
+    subtitle:
+      "Explora algunos de nuestros trabajos más recientes y descubre cómo hemos ayudado a nuestros clientes a alcanzar sus objetivos",
+    carousel: "carrusel",
+    carouselLabel: "Proyectos",
+    slide: "diapositiva",
+    of: "de",
+    alliance: "Alianza estratégica",
+    explore: "Explorar",
+    dotsLabel: "Elegir proyecto",
+    dot: "Proyecto",
+    projects: [
+      {
+        title: "Vacaciones Tortuguero",
+        category: "Página web con reservas",
+        description:
+          "Agencia de tours en Tortuguero que necesitaba reunir sus tours y paquetes en un solo lugar. Desarrollamos un sitio con diseño propio, disponible en 3 idiomas, donde sus clientes pueden reservar desde cualquier parte del mundo.",
+      },
+      {
+        title: "Astrum Tech",
+        category: "Página web corporativa",
+        description:
+          "Empresa guatemalteca de mantenimiento y suministro de maquinaria pesada industrial. Desarrollamos su sitio corporativo en español e inglés, con el que fortaleció su presencia en línea y consiguió nuevos contactos comerciales en su sector.",
+      },
+      {
+        title: "Nissitec",
+        category: "Página web corporativa con catálogo",
+        description:
+          "Empresa de seguridad y seguridad electrónica en Limón que no tenía presencia en línea. Desarrollamos su sitio corporativo con catálogo de productos, que hoy le permite ser encontrada por nuevos clientes y crecer en su sector.",
+      },
+      {
+        title: "Sistema de gestión de trámites",
+        category: "Sistema a la medida",
+        description:
+          "Convertimos trámites en papel en un proceso digital de principio a fin: cada solicitud avanza por sus etapas de revisión y aprobación hasta llegar al correo del solicitante, mientras un panel muestra el avance de todo el equipo.",
+      },
+      {
+        title: "Sistema de expedientes",
+        category: "Sistema a la medida",
+        description:
+          "Sistema para gestionar expedientes audiométricos en formato digital, con un registro ordenado de cada paciente y acceso seguro a su información.",
+      },
+    ],
+  },
+  en: {
+    title: "Featured projects",
+    subtitle:
+      "Explore some of our most recent work and see how we have helped our clients reach their goals",
+    carousel: "carousel",
+    carouselLabel: "Projects",
+    slide: "slide",
+    of: "of",
+    alliance: "Strategic alliance",
+    explore: "Explore",
+    dotsLabel: "Choose a project",
+    dot: "Project",
+    projects: [
+      {
+        title: "Vacaciones Tortuguero",
+        category: "Website with online booking",
+        description:
+          "A tour agency in Tortuguero that needed to bring all its tours and packages together in one place. We built a site with its own design, available in 3 languages, where clients can book from anywhere in the world.",
+      },
+      {
+        title: "Astrum Tech",
+        category: "Corporate website",
+        description:
+          "A Guatemalan company that maintains and supplies heavy industrial machinery. We built its corporate site in Spanish and English, which strengthened its online presence and brought in new business contacts in its industry.",
+      },
+      {
+        title: "Nissitec",
+        category: "Corporate website with catalog",
+        description:
+          "A security and electronic security company in Limón with no online presence. We built its corporate site with a product catalog, which now helps new clients find it and helps it grow in its industry.",
+      },
+      {
+        title: "Case management system",
+        category: "Custom system",
+        description:
+          "We turned paper-based procedures into a fully digital process: each request moves through its review and approval stages until it reaches the applicant's inbox, while a dashboard shows the whole team's progress.",
+      },
+      {
+        title: "Patient records system",
+        category: "Custom system",
+        description:
+          "A system to manage audiometric patient records digitally, with an organized history for each patient and secure access to their information.",
+      },
+    ],
+  },
+}[lang];
+
+const projectMedia: Omit<Project, "title" | "category" | "description">[] = [
+  {
+    url: "https://www.vacacionestortuguero.com",
+    alliance: false,
+    video: { webm: "/home/portfolio/vacaciones-tortuguero.webm" },
+  },
+  {
+    url: "https://astrumtech.gt/",
+    alliance: true,
+    video: { webm: "/home/portfolio/astrum-tech.webm" },
+    centered: false,
+  },
+  {
+    url: "https://nissitec.net/",
+    alliance: false,
+    video: { webm: "/home/portfolio/nissitec.webm" },
+    centered: true,
+  },
+  {
+    alliance: false,
+    video: { webm: "/home/portfolio/sistema-gestion-tramites.webm" },
+    centered: true,
+  },
+  {
+    alliance: false,
+    video: { webm: "/home/portfolio/sistema-expedientes.webm" },
+  },
+];
+
+const projects: Project[] = projectMedia.map((media, i) => ({ ...t.projects[i], ...media }));
+---
+
+<section id="proyectos" class:list={["proj", { "proj--alliance": projects[0].alliance }]}>
+  <div class="proj-container">
+    <h2 class="proj-title">{t.title}</h2>
+    <p class="proj-subtitle">{t.subtitle}</p>
+
+    <div class="proj-carousel" aria-roledescription={t.carousel} aria-label={t.carouselLabel}>
+      <div class="proj-slides">
+        {
+          projects.map((project, i) => (
+            <article
+              class:list={["proj-slide", { "proj-slide--active": i === 0 }]}
+              aria-roledescription={t.slide}
+              aria-label={`${i + 1} ${t.of} ${projects.length}`}
+              data-alliance={String(project.alliance)}
+            >
+              <div class="proj-info">
+                {project.alliance && (
+                  <p class="proj-badge">{t.alliance}</p>
+                )}
+                <h3 class="proj-name">{project.title}</h3>
+                <p class="proj-category">{project.category}</p>
+                <p class="proj-description">{project.description}</p>
+                <div class="proj-actions">
+                  {project.url && (
+                    <a href={project.url} class="proj-link" target="_blank" rel="noopener">
+                      {t.explore}
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20.5 22H3.5" />
+                        <path d="M19 3.5L5 17.5" />
+                        <path d="M19 13.77V3.5H8.73" />
+                      </svg>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div class="proj-media" aria-hidden="true">
+                <div class="proj-stage">
+                  {project.video ? (
+                    <video
+                      class:list={["proj-video", { "proj-video--centered": project.centered }]}
+                      poster={project.poster}
+                      muted
+                      playsinline
+                      preload="none"
+                      disablepictureinpicture
+                      disableRemotePlayback
+                      controlslist="nodownload nofullscreen noremoteplayback"
+                      tabindex="-1"
+                    >
+                      {project.video.hevc && (
+                        <source src={project.video.hevc} type='video/mp4; codecs="hvc1"' />
+                      )}
+                      {project.video.webm && <source src={project.video.webm} type="video/webm" />}
+                      {project.video.hevc && <source src={project.video.hevc} />}
+                    </video>
+                  ) : (
+                    <div class="proj-placeholder" />
+                  )}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="proj-footer">
+        <div class="proj-dots" role="tablist" aria-label={t.dotsLabel}>
+          {
+            projects.map((_, i) => (
+              <button
+                type="button"
+                class:list={["proj-dot", { "proj-dot--active": i === 0, "proj-dot--alliance": projects[i].alliance }]}
+                role="tab"
+                aria-selected={i === 0 ? "true" : "false"}
+                aria-label={`${t.dot} ${i + 1}`}
+              />
+            ))
+          }
+        </div>
+
+        <p class="proj-counter" aria-hidden="true">
+          <span class="proj-counter-current">1</span>/{projects.length}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initPortFolio } from "./portFolio";
+  initPortFolio();
+</script>

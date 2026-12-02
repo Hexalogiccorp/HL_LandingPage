@@ -1,0 +1,35 @@
+---
+import "./aboutHero.css";
+import { getLang } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    titleStart: "Sobre",
+    highlight: "nosotros",
+    text: "Somos el equipo que diseña y desarrolla páginas web y software a la medida para empresas",
+  },
+  en: {
+    titleStart: "About",
+    highlight: "us",
+    text: "We are the team that designs and builds websites and custom software for businesses",
+  },
+}[lang];
+---
+
+<section class="about-hero">
+  <img class="about-hero-image" src="/about/sobre-nosotros-encabezado.webp" alt="" fetchpriority="high" />
+
+  <div class="about-hero-content">
+    <h1 class="about-hero-title">
+      {t.titleStart} <span class="about-hero-highlight">{t.highlight}</span>
+    </h1>
+    <p class="about-hero-text">{t.text}</p>
+  </div>
+</section>
+
+<script>
+  import { initAboutHero } from "./aboutHero";
+  initAboutHero();
+</script>

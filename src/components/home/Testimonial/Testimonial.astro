@@ -1,0 +1,198 @@
+---
+import "./testimonial.css";
+import { getLang } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    title: "Testimonios",
+    subtitle: "Empresas que ya dieron el paso cuentan su experiencia en sus propias palabras",
+    prev: "Testimonio anterior",
+    next: "Siguiente testimonio",
+    badge: "Aliado estratégico",
+    project: "Proyecto",
+    of: "de",
+    entries: [
+      {
+        role: "Propietaria",
+        quote:
+          "Quiero recomendar ampliamente sus servicios. Desde el inicio fueron muy profesionales, atentos y comprometidos con cada detalle. Desarrollaron mi página web tal como la solicité y estoy muy satisfecha con el resultado.",
+      },
+      {
+        role: "Encargado de Administración y Operaciones",
+        quote:
+          "Hexalogic no vino solo a hacer una página bonita. Nos dio calidad, mejoró nuestra imagen en línea y, sobre todo, trabajó en conjunto con nosotros. Se tomaron el tiempo de entender nuestro trabajo y a nuestros clientes.",
+      },
+    ],
+  },
+  en: {
+    title: "Testimonials",
+    subtitle: "Businesses that already took the step share their experience in their own words",
+    prev: "Previous testimonial",
+    next: "Next testimonial",
+    badge: "Strategic partner",
+    project: "Project",
+    of: "at",
+    entries: [
+      {
+        role: "Owner",
+        quote:
+          "I highly recommend their services. From the start they were very professional, attentive and committed to every detail. They built my website exactly as I asked, and I am very satisfied with the result.",
+      },
+      {
+        role: "Administration and Operations Manager",
+        quote:
+          "Hexalogic didn’t just come to build a pretty website. They gave us quality, improved our online image and, above all, worked hand in hand with us. They took the time to understand our work and our clients.",
+      },
+    ],
+  },
+}[lang];
+
+const people = [
+  {
+    name: "Diana Mendoza",
+    project: { name: "Vacaciones Tortuguero", url: "https://www.vacacionestortuguero.com" },
+    alliance: false,
+    image: "/home/testimonials/diana-mendoza.webp",
+  },
+  {
+    name: "Joshua Aguirre",
+    project: { name: "Nissitec", url: "https://nissitec.net/" },
+    alliance: false,
+    image: "/home/testimonials/joshua-aguirre-nissitec.webp",
+  },
+];
+
+const testimonials = people.map((person, i) => ({ ...person, ...t.entries[i] }));
+---
+
+<section
+  id="testimonios"
+  class:list={["tst", { "tst--alliance": testimonials[0].alliance }]}
+>
+  <div class="tst-container">
+    <h2 class="tst-title">{t.title}</h2>
+    <p class="tst-subtitle">{t.subtitle}</p>
+
+    <div class="tst-body">
+      <div class="tst-photo">
+        {
+          testimonials.map((item, i) => item.image && (
+            <img
+              class:list={["tst-photo-image", { "tst-active": i === 0 }]}
+              src={item.image}
+              alt={`${item.name}, ${item.role} ${t.of} ${item.project.name}`}
+              loading="lazy"
+              data-alliance={String(item.alliance)}
+            />
+          ))
+        }
+
+        <div class="tst-captions">
+          {
+            testimonials.map((item, i) => (
+              <p
+                class:list={["tst-caption", { "tst-active": i === 0 }]}
+                aria-hidden={i === 0 ? "false" : "true"}
+              >
+                <span class="tst-caption-name">{item.name}</span>
+                <span class="tst-caption-role">{item.role}</span>
+              </p>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="tst-content">
+        <div class="tst-card">
+          <svg class="tst-quote-icon" viewBox="0 0 96 64" aria-hidden="true">
+            <path d="M0 0h38v34c0 17-11 28-30 30v-14c9-2 14-7 14-16H0z" fill="currentColor"></path>
+            <path d="M58 0h38v34c0 17-11 28-30 30v-14c9-2 14-7 14-16H58z" fill="currentColor"></path>
+          </svg>
+
+          <span class="tst-badge">
+            <svg class="tst-badge-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"></path>
+            </svg>
+            {t.badge}
+          </span>
+
+          <div class="tst-stack">
+            {
+              testimonials.map((item, i) => (
+                <blockquote
+                  class:list={["tst-quote", { "tst-active": i === 0 }]}
+                  aria-hidden={i === 0 ? "false" : "true"}
+                >
+                  <p>{item.quote}</p>
+                </blockquote>
+              ))
+            }
+          </div>
+
+          {testimonials.length > 1 && (
+            <div class="tst-nav">
+              <button type="button" class="tst-arrow" data-step="-1" aria-label={t.prev}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="tst-arrow" data-step="1" aria-label={t.next}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div class="tst-footer">
+          <div class="tst-stack tst-author">
+            {
+              testimonials.map((item, i) => (
+                <div
+                  class:list={["tst-author-item", { "tst-active": i === 0 }]}
+                  aria-hidden={i === 0 ? "false" : "true"}
+                >
+                  <p class="tst-project">
+                    {t.project}:{" "}
+                    <a
+                      href={item.project.url}
+                      class="tst-project-link"
+                      target="_blank"
+                      rel="noopener"
+                      tabindex={i === 0 ? undefined : "-1"}
+                    >
+                      {item.project.name}
+                      <svg
+                        class="tst-project-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20.5 22H3.5" />
+                        <path d="M19 3.5L5 17.5" />
+                        <path d="M19 13.77V3.5H8.73" />
+                      </svg>
+                    </a>
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initTestimonial } from "./testimonial";
+  initTestimonial();
+</script>

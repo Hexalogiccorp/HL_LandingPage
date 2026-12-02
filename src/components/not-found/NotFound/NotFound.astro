@@ -1,0 +1,42 @@
+---
+import "./notFound.css";
+import { getLang, getRoute, sectionHref } from "../../../i18n/routes";
+
+const lang = getLang(Astro.url);
+
+const t = {
+  es: {
+    titleStart: "Esta página no",
+    highlight: "existe",
+    text: "Puede que el enlace haya cambiado o que la dirección esté mal escrita",
+    home: "Volver al inicio",
+    contact: "Contáctanos",
+  },
+  en: {
+    titleStart: "This page doesn’t",
+    highlight: "exist",
+    text: "The link may have changed or the address may be misspelled",
+    home: "Back to home",
+    contact: "Contact us",
+  },
+}[lang];
+---
+
+<section class="nf">
+  <div class="nf-content">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1 class="nf-title">
+      {t.titleStart} <span class="nf-highlight">{t.highlight}</span>
+    </h1>
+    <p class="nf-text">{t.text}</p>
+    <div class="nf-actions">
+      <a href={getRoute("home", lang)} class="nf-button">{t.home}</a>
+      <a href={sectionHref(lang, "contactanos")} class="nf-link">{t.contact}</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initNotFound } from "./notFound";
+  initNotFound();
+</script>
